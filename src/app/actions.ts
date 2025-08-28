@@ -31,3 +31,28 @@ export async function registerUser(values: z.infer<typeof registerSchema>) {
 
   return { success: true, message: "Registration successful!" };
 }
+
+
+const occupationSchema = z.object({
+  occupation: z.string().min(2, {
+    message: "Occupation must be at least 2 characters.",
+  }),
+  courses: z.string().min(2, {
+    message: "Courses must be at least 2 characters.",
+  }),
+});
+
+export async function updateUserOccupation(values: z.infer<typeof occupationSchema>) {
+    const validatedFields = occupationSchema.safeParse(values);
+
+    if (!validatedFields.success) {
+        return { success: false, message: "Invalid fields provided." };
+    }
+
+    // Simulate network delay and backend processing
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+
+    console.log("Updating user occupation:", validatedFields.data);
+
+    return { success: true, message: "Information updated successfully!" };
+}
