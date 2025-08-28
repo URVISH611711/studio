@@ -82,6 +82,36 @@ export async function loginUser(values: z.infer<typeof loginSchema>) {
   return { success: true, message: "Login successful!", name: "Existing User" };
 }
 
+const adminLoginSchema = z.object({
+  email: z.string().email({
+    message: "Please enter a valid email address.",
+  }),
+  password: z.string().min(1, {
+    message: "Password is required.",
+  }),
+});
+
+export async function loginAdmin(values: z.infer<typeof adminLoginSchema>) {
+  const validatedFields = adminLoginSchema.safeParse(values);
+
+  if (!validatedFields.success) {
+    return { success: false, message: "Invalid fields provided." };
+  }
+
+  // Simulate network delay and backend processing
+  await new Promise((resolve) => setTimeout(resolve, 1000));
+  
+  const { email, password } = validatedFields.data;
+
+  if (email === "baraiyaurvish611@gmail.com" && password === "Urvish123") {
+    console.log("Admin login successful:", email);
+    return { success: true, message: "Admin login successful!" };
+  }
+  
+  console.log("Admin login failed for:", email);
+  return { success: false, message: "Invalid email or password." };
+}
+
 
 const occupationSchema = z.object({
   occupation: z.string().min(2, {
