@@ -16,7 +16,9 @@ interface EmailOptions {
  * @param options The email options.
  */
 export async function sendEmail(options: EmailOptions): Promise<void> {
+  const fromEmail = "baraiyaurvish611@gmail.com";
   console.log("--- Sending Email ---");
+  console.log(`From: ${fromEmail}`);
   console.log(`To: ${options.to}`);
   console.log(`Subject: ${options.subject}`);
   console.log(`Body:\n${options.body}`);
