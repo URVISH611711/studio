@@ -3,8 +3,6 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
 import { OccupationForm } from "@/components/auth/occupation-form";
 import { Separator } from "@/components/ui/separator";
 
@@ -35,9 +33,6 @@ function WelcomePageContent() {
                 </li>
               </ul>
             </div>
-            <Button asChild className="w-full">
-              <Link href="/">Back to Register</Link>
-            </Button>
           </CardContent>
         </Card>
 
