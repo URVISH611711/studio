@@ -2,6 +2,7 @@
 
 import * as z from "zod";
 import { generateWelcomeEmail } from "@/ai/flows/welcome-email-flow";
+import { sendEmail } from "@/services/email";
 
 const registerSchema = z.object({
   name: z.string().min(2, {
@@ -35,13 +36,15 @@ export async function registerUser(values: z.infer<typeof registerSchema>) {
       name: validatedFields.data.name,
       email: validatedFields.data.email,
     });
-    console.log("--- Welcome Email Sent ---");
-    console.log(`To: ${validatedFields.data.email}`);
-    console.log(`Subject: Welcome to Account Forge!`);
-    console.log(`Body:\n${emailContent}`);
-    console.log("--------------------------");
+    
+    await sendEmail({
+      to: validatedFields.data.email,
+      subject: "Welcome to Account Forge!",
+      body: emailContent,
+    });
+
   } catch (error) {
-    console.error("Failed to generate welcome email:", error);
+    console.error("Failed to generate or send welcome email:", error);
     // We can decide if this should fail the registration or not.
     // For now, we'll just log the error and continue.
   }
