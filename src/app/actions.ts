@@ -51,6 +51,34 @@ export async function registerUser(values: z.infer<typeof registerSchema>) {
   return { success: true, message: "Registration successful!" };
 }
 
+const loginSchema = z.object({
+  email: z.string().email({
+    message: "Please enter a valid email address.",
+  }),
+  password: z.string().min(1, {
+    message: "Password is required.",
+  }),
+});
+
+export async function loginUser(values: z.infer<typeof loginSchema>) {
+  const validatedFields = loginSchema.safeParse(values);
+
+  if (!validatedFields.success) {
+    return { success: false, message: "Invalid fields provided." };
+  }
+
+  // Simulate network delay and backend processing
+  await new Promise((resolve) => setTimeout(resolve, 1000));
+  
+  // In a real app, you'd verify credentials against a database.
+  // For this example, we'll accept any login.
+  console.log("Logging in user:", validatedFields.data.email);
+
+
+  // We'll return a dummy name since we don't have a database.
+  return { success: true, message: "Login successful!", name: "Existing User" };
+}
+
 
 const occupationSchema = z.object({
   occupation: z.string().min(2, {
