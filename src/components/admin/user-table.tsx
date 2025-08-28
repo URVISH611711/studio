@@ -19,6 +19,7 @@ const users = [
     email: "john.doe@example.com",
     registrationDate: "2023-10-27",
     status: "Active",
+    role: "User",
   },
   {
     id: "2",
@@ -26,6 +27,7 @@ const users = [
     email: "jane.smith@example.com",
     registrationDate: "2023-10-26",
     status: "Active",
+    role: "User",
   },
   {
     id: "3",
@@ -33,6 +35,7 @@ const users = [
     email: "sam.wilson@example.com",
     registrationDate: "2023-10-25",
     status: "Inactive",
+    role: "User",
   },
   {
     id: "4",
@@ -40,6 +43,7 @@ const users = [
     email: "alice.j@example.com",
     registrationDate: "2023-10-24",
     status: "Active",
+    role: "User",
   },
   {
     id: "5",
@@ -47,6 +51,15 @@ const users = [
     email: "bob.b@example.com",
     registrationDate: "2023-10-23",
     status: "Banned",
+    role: "User",
+  },
+  {
+    id: "6",
+    name: "Urvish Baraiya",
+    email: "baraiyaurvish611@gmail.com",
+    registrationDate: "2023-10-22",
+    status: "Active",
+    role: "Admin",
   },
 ];
 
@@ -68,6 +81,7 @@ export function UserTable() {
             <TableHead>User</TableHead>
             <TableHead className="hidden sm:table-cell">Email</TableHead>
             <TableHead className="hidden md:table-cell">Registration Date</TableHead>
+            <TableHead className="hidden md:table-cell">Role</TableHead>
             <TableHead className="text-right">Status</TableHead>
           </TableRow>
         </TableHeader>
@@ -86,6 +100,18 @@ export function UserTable() {
               <TableCell className="hidden sm:table-cell">{user.email}</TableCell>
               <TableCell className="hidden md:table-cell">
                 {user.registrationDate}
+              </TableCell>
+              <TableCell className="hidden md:table-cell">
+                 <Badge
+                  variant={
+                    user.role === "Admin"
+                      ? "default"
+                      : "secondary"
+                  }
+                  className="capitalize"
+                >
+                  {user.role}
+                </Badge>
               </TableCell>
               <TableCell className="text-right">
                  <Badge
