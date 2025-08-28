@@ -5,11 +5,18 @@ import { Suspense } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { OccupationForm } from "@/components/auth/occupation-form";
 import { Separator } from "@/components/ui/separator";
+import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
 
 function WelcomePageContent() {
   const searchParams = useSearchParams();
+  const router = useRouter();
   const name = searchParams.get("name");
   const email = searchParams.get("email");
+
+  const handleLogout = () => {
+    router.push("/");
+  };
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-4 bg-background">
@@ -49,6 +56,10 @@ function WelcomePageContent() {
             <OccupationForm />
           </CardContent>
         </Card>
+
+        <Button variant="outline" className="w-full" onClick={handleLogout}>
+          Log Out
+        </Button>
       </div>
     </main>
   );
