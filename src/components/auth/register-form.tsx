@@ -129,11 +129,17 @@ export function RegisterForm() {
           </form>
         </Form>
       </CardContent>
-      <CardFooter className="flex justify-center">
+      <CardFooter className="flex-col items-center justify-center space-y-2">
         <p className="text-sm text-muted-foreground">
           Already have an account?{" "}
           <Link href="/login" className="text-primary hover:underline">
             Sign In
+          </Link>
+        </p>
+        <p className="text-sm text-muted-foreground">
+          Are you an admin?{" "}
+          <Link href="/admin" className="text-primary hover:underline">
+            Go to Dashboard
           </Link>
         </p>
       </CardFooter>
