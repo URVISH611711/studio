@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { useTransition } from "react";
+import { useRouter } from "next/navigation";
 import {
   Form,
   FormControl,
@@ -38,6 +39,7 @@ const registerSchema = z.object({
 
 export function RegisterForm() {
   const { toast } = useToast();
+  const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<z.infer<typeof registerSchema>>({
@@ -57,7 +59,10 @@ export function RegisterForm() {
           title: "Registration Successful!",
           description: "Welcome to Account Forge.",
         });
-        form.reset();
+        const params = new URLSearchParams();
+        params.set("name", values.name);
+        params.set("email", values.email);
+        router.push(`/welcome?${params.toString()}`);
       } else {
         toast({
           variant: "destructive",
